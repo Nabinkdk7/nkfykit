@@ -34,6 +34,7 @@ export function Header() {
   const imagesActive = activeCategory === "image";
   const documentsActive = activeCategory === "document";
   const whyActive = activeView?.type === "home" && activeView.section === "direction";
+  const aboutActive = location.pathname === "/about";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -122,6 +123,13 @@ export function Header() {
             >
               Why NKfyKit
             </button>
+            <Link
+              to="/about"
+              className={cn("nav-link", aboutActive && "is-active")}
+              aria-current={aboutActive ? "page" : undefined}
+            >
+              About
+            </Link>
           </nav>
           <div className="header-actions">
             <button
@@ -216,6 +224,15 @@ export function Header() {
                 <span>Why NKfyKit</span>
                 <small>Private by design</small>
               </button>
+              <Link
+                to="/about"
+                className={cn("mobile-nav-link", aboutActive && "is-active")}
+                aria-current={aboutActive ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>About</span>
+                <small>Our story</small>
+              </Link>
             </nav>
             <div className="mobile-drawer-foot">
               <p>Fast, private tools for images and documents.</p>

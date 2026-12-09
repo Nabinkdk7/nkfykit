@@ -12,7 +12,12 @@ function matchesAccept(file: File, accept?: string) {
       return file.name.toLowerCase().endsWith(trimmed);
     }
     if (trimmed.endsWith("/*")) {
-      return file.type.toLowerCase().startsWith(trimmed.replace("*", ""));
+      const prefix = trimmed.replace("*", "");
+      if (file.type.toLowerCase().startsWith(prefix)) return true;
+      if (trimmed === "image/*" && !file.type) {
+        return /\.(?:jpe?g|png|webp|avif|gif|bmp|svg|heic|heif)$/i.test(file.name);
+      }
+      return false;
     }
     return file.type.toLowerCase() === trimmed;
   });
@@ -97,7 +102,11 @@ export function FileDropzone({
         dragDepth.current += 1;
         setDragging(true);
       }}
-      onDragOver={(event) => event.preventDefault()}
+      onDragOver={(event) => {
+        event.preventDefault();
+        if (disabled) return;
+        event.dataTransfer.dropEffect = "copy";
+      }}
       onDragLeave={(event) => {
         event.preventDefault();
         dragDepth.current -= 1;
@@ -107,8 +116,12 @@ export function FileDropzone({
         }
       }}
       onDrop={handleDrop}
-      onClick={() => {
-        if (!disabled) inputRef.current?.click();
+      onClick={(event) => {
+        if (disabled) return;
+        // A programmatic/native click on the input already opened the picker.
+        // Do not invoke click() again when that click bubbles to the dropzone.
+        if (event.target === inputRef.current) return;
+        inputRef.current?.click();
       }}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {

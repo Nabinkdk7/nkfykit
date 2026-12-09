@@ -127,12 +127,9 @@ export function ConverterTool({ tool }: { tool: Tool }) {
     setError("");
     setResults([]);
     try {
-      if (
-        (format === "avif" || format === "webp") &&
-        !(await checkCanvasFormat(OUTPUT_MIME[format]))
-      ) {
+      if (format === "webp" && !(await checkCanvasFormat(OUTPUT_MIME.webp))) {
         throw new Error(
-          `${format.toUpperCase()} encoding isn't available in this browser. Try JPG or PNG, or open this page in a recent Chrome, Edge, or Firefox.`,
+          "WEBP encoding isn't available in this browser. Try JPG or PNG, or open this page in a recent Chrome, Edge, or Firefox.",
         );
       }
       const output: ResultFile[] = [];

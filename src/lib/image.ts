@@ -221,16 +221,23 @@ export async function checkCanvasFormat(mime: string) {
   return Boolean(blob && blob.type === mime);
 }
 
+async function canvasToAvif(canvas: HTMLCanvasElement, quality = 0.9) {
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Canvas is not supported in this browser.");
+  const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+  const { encode } = await import("@jsquash/avif");
+  const output = await encode(imageData, {
+    quality: Math.max(0, Math.min(100, Math.round(quality * 100))),
+    qualityAlpha: Math.max(0, Math.min(100, Math.round(quality * 100))),
+  });
+  return new Blob([output], { type: "image/avif" });
+}
+
 export async function convertImageFile(
   file: File,
   format: OutputFormat,
   quality = 0.9,
 ) {
-  if (format === "avif" && !(await checkCanvasFormat("image/avif"))) {
-    throw new Error(
-      "This browser cannot encode AVIF files. Try Chrome, Edge, or a recent version of Firefox.",
-    );
-  }
   const loaded = await loadImageFile(file);
   const background =
     format === "jpeg" ? "#ffffff" : format === "avif" || format === "webp" ? undefined : undefined;
@@ -241,7 +248,14 @@ export async function convertImageFile(
     background,
   );
   const mime = OUTPUT_MIME[format];
-  const blob = await canvasToBlob(canvas, mime, quality);
+  let blob: Blob;
+  if (format === "avif" && !(await checkCanvasFormat(mime))) {
+    // Some browsers can decode AVIF but cannot encode it through canvas.
+    // Keep conversion client-side with the packaged libavif WebAssembly encoder.
+    blob = await canvasToAvif(canvas, quality);
+  } else {
+    blob = await canvasToBlob(canvas, mime, quality);
+  }
   return {
     blob,
     width: loaded.width,
