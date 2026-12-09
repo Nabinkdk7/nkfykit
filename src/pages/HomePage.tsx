@@ -4,10 +4,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  FileText,
   Gauge,
   Image,
-  Layers,
   Lock,
   QrCode,
   ScanLine,
@@ -164,11 +162,6 @@ export function HomePage() {
                   <span className="hero-file-tag">JPG</span>
                 </div>
                 <div className="hero-preview">
-                  <div className="hero-preview-sky" />
-                  <div className="hero-preview-sun" />
-                  <div className="hero-preview-ridge ridge-one" />
-                  <div className="hero-preview-ridge ridge-two" />
-                  <div className="hero-preview-ridge ridge-three" />
                   <span className="hero-preview-scale">Preview · 100%</span>
                 </div>
                 <div className="hero-control">
@@ -192,26 +185,6 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="hero-float float-a">
-              <span className="float-icon"><FileText size={17} /></span>
-              <div>
-                <strong>PDF merged</strong>
-                <span>6 files · 38 pages</span>
-              </div>
-              <span className="float-check"><Check size={13} /></span>
-            </div>
-            <div className="hero-float float-b">
-              <span className="float-icon"><Sparkles size={17} /></span>
-              <div>
-                <strong>Quality score</strong>
-                <span>Sharp · well exposed</span>
-              </div>
-              <strong className="float-score">86</strong>
-            </div>
-            <div className="hero-caption">
-              <Layers size={14} />
-              One interface. Every file type.
-            </div>
           </div>
         </div>
       </section>
@@ -355,7 +328,7 @@ export function HomePage() {
             </div>
             <div className="direction-foot">
               <span>Built for focus, not feature-count theater.</span>
-              <Link to="/about" className="button button-light button-md">
+              <Link to="/about" className="button button-primary button-md">
                 Read the principles
                 <ArrowRight size={15} />
               </Link>

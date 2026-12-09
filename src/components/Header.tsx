@@ -99,6 +99,13 @@ export function Header() {
             >
               All tools
             </button>
+            <Link
+              to="/about"
+              className={cn("nav-link", aboutActive && "is-active")}
+              aria-current={aboutActive ? "page" : undefined}
+            >
+              About Us
+            </Link>
             <button
               type="button"
               className={cn("nav-link", imagesActive && "is-active")}
@@ -123,13 +130,6 @@ export function Header() {
             >
               Why NKfyKit
             </button>
-            <Link
-              to="/about"
-              className={cn("nav-link", aboutActive && "is-active")}
-              aria-current={aboutActive ? "page" : undefined}
-            >
-              About
-            </Link>
           </nav>
           <div className="header-actions">
             <button
@@ -194,6 +194,15 @@ export function Header() {
                 <span>All tools</span>
                 <small>43</small>
               </button>
+              <Link
+                to="/about"
+                className={cn("mobile-nav-link", aboutActive && "is-active")}
+                aria-current={aboutActive ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>About Us</span>
+                <small>Our story</small>
+              </Link>
               {categories.map((category) => (
                 <button
                   key={category.id}
@@ -224,15 +233,6 @@ export function Header() {
                 <span>Why NKfyKit</span>
                 <small>Private by design</small>
               </button>
-              <Link
-                to="/about"
-                className={cn("mobile-nav-link", aboutActive && "is-active")}
-                aria-current={aboutActive ? "page" : undefined}
-                onClick={() => setMobileOpen(false)}
-              >
-                <span>About</span>
-                <small>Our story</small>
-              </Link>
             </nav>
             <div className="mobile-drawer-foot">
               <p>Fast, private tools for images and documents.</p>
