@@ -972,16 +972,33 @@ button.nav-link {
   color: var(--ink);
 }
 
+.mobile-backdrop {
+  position: fixed;
+  inset: 68px 0 0;
+  z-index: 54;
+  border: 0;
+  padding: 0;
+  background: rgba(17, 17, 17, 0.28);
+  animation: fade-in 150ms ease both;
+}
+
 .mobile-drawer {
   position: fixed;
   inset: 68px 0 auto;
   z-index: 55;
   max-height: calc(100dvh - 68px);
   overflow-y: auto;
-  padding: 20px 22px 28px;
+  overscroll-behavior: contain;
+  padding: 20px 22px calc(28px + env(safe-area-inset-bottom));
   border-bottom: 1px solid var(--border);
   background: #ffffff;
+  box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.45);
   animation: drawer-in 180ms ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes drawer-in {
@@ -1042,6 +1059,11 @@ button.mobile-nav-link {
   font-family: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.mobile-nav-link.is-active {
+  color: var(--ink);
+  font-weight: 550;
 }
 
 .mobile-nav-link small {

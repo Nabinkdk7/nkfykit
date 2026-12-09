@@ -13,24 +13,15 @@ import {
 import { ToolCard } from "../components/ToolCard";
 import { searchTools } from "../components/SearchDialog";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useViewState } from "../components/ViewState";
 
 type SortMode = "popular" | "az" | "category";
 
-type ToolsPageProps = {
-  /**
-   * When provided, the page is rendered as an internal view (no URL reads or
-   * writes) and category changes are reported back to the caller instead.
-   */
-  controlledCategory?: ToolCategoryId | null;
-  onCategoryChange?: (category: ToolCategoryId | null) => void;
-};
-
-export function ToolsPage({ controlledCategory, onCategoryChange }: ToolsPageProps = {}) {
-  const [params, setParams] = useSearchParams();
-  const isControlled = controlledCategory !== undefined;
-  const categoryParam = isControlled ? controlledCategory : params.get("category");
-  const activeCategory = categories.find((category) => category.id === categoryParam);
-  const [query, setQuery] = useState(() => (isControlled ? "" : (params.get("q") ?? "")));
+export function ToolsPage() {
+  const [params] = useSearchParams();
+  const { view, toolsCategory, selectToolsCategory } = useViewState();
+  const activeCategory = categories.find((category) => category.id === toolsCategory);
+  const [query, setQuery] = useState(params.get("q") ?? "");
   const [sort, setSort] = useState<SortMode>("popular");
 
   const categoryTools: Tool[] = useMemo(() => {
@@ -68,32 +59,17 @@ export function ToolsPage({ controlledCategory, onCategoryChange }: ToolsPagePro
     description: activeCategory
       ? `${activeCategory.description} All ${activeCategory.name.toLowerCase()} run privately in your browser with no signup.`
       : "Browse every NKfyKit tool: image converters, compressors, resizers, PDF utilities, QR codes, favicons, and more. Free, private, and browser-based.",
-    path: isControlled
-      ? undefined
-      : activeCategory
-        ? `/tools?category=${activeCategory.id}`
-        : "/tools",
+    path: view?.type === "tools" ? undefined : "/tools",
   });
 
   const setCategory = (category?: ToolCategoryId) => {
-    if (isControlled) {
-      onCategoryChange?.(category ?? null);
-      return;
-    }
-    const next = new URLSearchParams(params);
-    if (category) next.set("category", category);
-    else next.delete("category");
-    setParams(next, { replace: true });
+    selectToolsCategory(category ?? null);
   };
 
   const resetFilters = () => {
     setQuery("");
     setSort("popular");
-    if (isControlled) {
-      onCategoryChange?.(null);
-      return;
-    }
-    setParams({}, { replace: true });
+    selectToolsCategory(null);
   };
 
   return (
@@ -246,21 +222,14 @@ export function ToolsPage({ controlledCategory, onCategoryChange }: ToolsPagePro
               <div>
                 <h2>{activeCategory.name}</h2>
                 <p>{activeCategory.description}</p>
-                {isControlled ? (
-                  <button
-                    type="button"
-                    className="text-link"
-                    onClick={() => setCategory(undefined)}
-                  >
-                    See all {toolCount} tools
-                    <ArrowUpRight size={15} />
-                  </button>
-                ) : (
-                  <Link to="/tools" className="text-link">
-                    See all {toolCount} tools
-                    <ArrowUpRight size={15} />
-                  </Link>
-                )}
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => setCategory(undefined)}
+                >
+                  See all {toolCount} tools
+                  <ArrowUpRight size={15} />
+                </button>
               </div>
             </div>
           )}

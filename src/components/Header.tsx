@@ -12,23 +12,25 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const { view, openTools, openHomeSection } = useViewState();
+  const { view, toolsCategory, openTools, openHomeSection } = useViewState();
 
   const activeView = view && view.atKey === location.key ? view : null;
-  const categoryParam = new URLSearchParams(location.search).get("category");
   const onToolsRoute =
     location.pathname === "/tools" || location.pathname.startsWith("/tools/");
 
-  const activeCategory =
-    activeView?.type === "tools"
-      ? activeView.category
-      : onToolsRoute
-        ? categoryParam
-        : null;
+  const activeCategory = activeView
+    ? activeView.type === "tools"
+      ? toolsCategory
+      : null
+    : location.pathname === "/tools"
+      ? toolsCategory
+      : null;
 
   const allToolsActive = activeView
-    ? activeView.type === "tools" && !activeView.category
-    : onToolsRoute && !categoryParam;
+    ? activeView.type === "tools" && !toolsCategory
+    : location.pathname === "/tools"
+      ? !toolsCategory
+      : onToolsRoute;
   const imagesActive = activeCategory === "image";
   const documentsActive = activeCategory === "document";
   const whyActive = activeView?.type === "home" && activeView.section === "direction";
@@ -61,6 +63,24 @@ export function Header() {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const desktopQuery = window.matchMedia("(min-width: 861px)");
+    const closeOnDesktop = () => {
+      if (desktopQuery.matches) setMobileOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    closeOnDesktop();
+    window.addEventListener("keydown", onKeyDown);
+    desktopQuery.addEventListener("change", closeOnDesktop);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktopQuery.removeEventListener("change", closeOnDesktop);
     };
   }, [mobileOpen]);
 
@@ -125,13 +145,22 @@ export function Header() {
               onClick={() => setMobileOpen((value) => !value)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-menu-drawer"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
-        {mobileOpen && (
-          <div className="mobile-drawer">
+      </header>
+      {mobileOpen && (
+        <>
+          <button
+            type="button"
+            className="mobile-backdrop"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="mobile-drawer" id="mobile-menu-drawer">
             <button
               type="button"
               className="mobile-search"
@@ -147,7 +176,8 @@ export function Header() {
             <nav className="mobile-nav" aria-label="Mobile navigation">
               <button
                 type="button"
-                className="mobile-nav-link"
+                className={cn("mobile-nav-link", allToolsActive && "is-active")}
+                aria-current={allToolsActive ? "page" : undefined}
                 onClick={() => {
                   openTools();
                   setMobileOpen(false);
@@ -160,7 +190,11 @@ export function Header() {
                 <button
                   key={category.id}
                   type="button"
-                  className="mobile-nav-link"
+                  className={cn(
+                    "mobile-nav-link",
+                    activeCategory === category.id && "is-active",
+                  )}
+                  aria-current={activeCategory === category.id ? "page" : undefined}
                   onClick={() => {
                     openTools(category.id);
                     setMobileOpen(false);
@@ -172,7 +206,8 @@ export function Header() {
               ))}
               <button
                 type="button"
-                className="mobile-nav-link"
+                className={cn("mobile-nav-link", whyActive && "is-active")}
+                aria-current={whyActive ? "page" : undefined}
                 onClick={() => {
                   openHomeSection("direction");
                   setMobileOpen(false);
@@ -193,8 +228,8 @@ export function Header() {
               </Link>
             </div>
           </div>
-        )}
-      </header>
+        </>
+      )}
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );

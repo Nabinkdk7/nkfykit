@@ -21,7 +21,7 @@ function ScrollToTop() {
 
 function Layout() {
   const location = useLocation();
-  const { view, openTools } = useViewState();
+  const { view } = useViewState();
   // Only honour an internal view while the router is still on the location
   // that opened it. Anything else (links, back/forward, refresh) uses routes.
   const activeView = view && view.atKey === location.key ? view : null;
@@ -48,10 +48,7 @@ function Layout() {
       <Header />
       <main id="main">
         {activeView?.type === "tools" ? (
-          <ToolsPage
-            controlledCategory={activeView.category}
-            onCategoryChange={openTools}
-          />
+          <ToolsPage />
         ) : activeView?.type === "home" ? (
           <HomePage />
         ) : (
