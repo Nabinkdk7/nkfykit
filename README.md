@@ -1,4 +1,4 @@
-﻿# NKfyKit
+# NKfyKit
 
 Premium, black-and-white, browser-based image and document toolkit. NKfyKit runs fully in the browser — no uploads, no accounts, no watermarks.
 
