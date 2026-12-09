@@ -28,7 +28,7 @@ export function Header() {
 
   const allToolsActive = activeView
     ? activeView.type === "tools" && !activeView.category
-    : location.pathname === "/tools" && !categoryParam;
+    : onToolsRoute && !categoryParam;
   const imagesActive = activeCategory === "image";
   const documentsActive = activeCategory === "document";
   const whyActive = activeView?.type === "home" && activeView.section === "direction";
