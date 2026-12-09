@@ -38,7 +38,11 @@ export function usePageMeta({ title, description, path, jsonLd }: PageMeta) {
         document.head.appendChild(link);
         return link;
       })();
-    const base = "https://nkfykit.com";
+    const configuredBase = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(
+      /\/$/,
+      "",
+    );
+    const base = configuredBase || window.location.origin;
     canonical.href = `${base}${path ?? location.pathname}`;
 
     const ogTitle = ensureMeta('meta[property="og:title"]', "property");

@@ -2353,7 +2353,7 @@ ol {
 }
 
 .idea-number {
-  color: #c9c9c9;
+  color: #767676;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.06em;
@@ -2473,7 +2473,7 @@ ol {
 }
 
 .direction-number {
-  color: rgba(255, 255, 255, 0.38);
+  color: #9a9a9a;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.08em;
@@ -2505,7 +2505,7 @@ ol {
 }
 
 .direction-foot > span {
-  color: rgba(255, 255, 255, 0.45);
+  color: #9a9a9a;
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.04em;

@@ -74,7 +74,7 @@ export function Header() {
             >
               <Search size={16} aria-hidden="true" />
               <span>Search tools</span>
-              <kbd>
+              <kbd aria-hidden="true">
                 <Command size={11} />
                 K
               </kbd>

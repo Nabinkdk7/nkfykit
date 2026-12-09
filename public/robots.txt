@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nkfykit.com/sitemap.xml
+Sitemap: https://nkfykit-six.vercel.app/sitemap.xml

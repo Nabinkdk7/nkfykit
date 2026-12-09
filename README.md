@@ -47,7 +47,7 @@ This repository is the project root, so Vercel needs no extra configuration. `ve
 
 Node is pinned to `22.x` via `engines` so the build matches CI. The `CI` GitHub Actions workflow runs `npm ci`, `npm run typecheck`, and `npm run build` on every push to catch errors before Vercel does.
 
-After deploying, update the canonical/Open Graph URLs in `index.html`, `src/hooks/usePageMeta.ts`, and `public/sitemap.xml` if you attach a custom domain instead of the default `*.vercel.app` URL.
+The canonical URL is derived from the domain the app is served on, or from `VITE_SITE_URL` when that environment variable is set. If you attach a custom domain, update the fixed URLs in `index.html`, `public/robots.txt`, and `public/sitemap.xml`, and optionally set `VITE_SITE_URL` to the custom domain in Vercel project settings.
 
 ## Project structure
 
