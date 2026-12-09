@@ -218,6 +218,8 @@ export function ToolsPage({ controlledCategory, onCategoryChange }: ToolsPagePro
             )}
           </div>
 
+          <h2 className="visually-hidden">Tool results</h2>
+
           {results.length > 0 ? (
             <div className="tool-grid tool-grid-3 directory-grid">
               {results.map((tool, index) => (
