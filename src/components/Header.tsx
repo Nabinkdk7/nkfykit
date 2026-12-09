@@ -70,7 +70,6 @@ export function Header() {
               type="button"
               className="header-search"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search tools"
             >
               <Search size={16} aria-hidden="true" />
               <span>Search tools</span>

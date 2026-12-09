@@ -4043,7 +4043,7 @@ ol {
 .principles-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
 .principle-card { padding: 22px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
 .principle-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
-.principle-number { color: #c9c9c9; font-family: var(--font-mono); font-size: 10px; }
+.principle-number { color: #767676; font-family: var(--font-mono); font-size: 10px; }
 .principle-card h3 { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
 .principle-card p { color: var(--muted); font-size: 11.5px; line-height: 1.65; }
 .contact-panel { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; padding: 40px; border: 1px solid var(--border); border-radius: 20px; background: #fff; }

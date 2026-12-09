@@ -129,6 +129,8 @@ export function FileDropzone({
         accept={accept}
         multiple={multiple}
         disabled={disabled}
+        aria-hidden="true"
+        tabIndex={-1}
         onChange={(event) => {
           const files = Array.from(event.target.files ?? []);
           if (files.length > 0) handleFiles(files);
