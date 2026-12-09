@@ -219,13 +219,16 @@ export function Header() {
             </nav>
             <div className="mobile-drawer-foot">
               <p>Fast, private tools for images and documents.</p>
-              <Link
-                to="/tools"
+              <button
+                type="button"
                 className="button button-primary button-md button-full"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  openTools();
+                  setMobileOpen(false);
+                }}
               >
                 Browse all tools
-              </Link>
+              </button>
             </div>
           </div>
         </>
