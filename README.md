@@ -33,6 +33,22 @@ npm run dev
 - `npm run build` — typecheck + production build
 - `npm run preview` — preview the production build
 
+## Deploy to Vercel
+
+This repository is the project root, so Vercel needs no extra configuration. `vercel.json` sets the Vite framework, build command, output directory, and an SPA rewrite (all routes fall back to `index.html`).
+
+1. Go to [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+2. Authorize the Vercel GitHub app for the `Nabinkdk7/nkfykit` repository (it is private).
+3. Import the repo. Vercel auto-detects Vite and runs:
+   - Install: `npm install`
+   - Build: `npm run build`
+   - Output: `dist`
+4. Deploy. Every push to `main` triggers a new production deployment, and pull requests get preview URLs.
+
+Node is pinned to `22.x` via `engines` so the build matches CI. The `CI` GitHub Actions workflow runs `npm ci`, `npm run typecheck`, and `npm run build` on every push to catch errors before Vercel does.
+
+After deploying, update the canonical/Open Graph URLs in `index.html`, `src/hooks/usePageMeta.ts`, and `public/sitemap.xml` if you attach a custom domain instead of the default `*.vercel.app` URL.
+
 ## Project structure
 
 ```

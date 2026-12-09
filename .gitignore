@@ -31,3 +31,6 @@ Thumbs.db
 # misc
 *.tsbuildinfo
 coverage
+
+# vercel
+.vercel
