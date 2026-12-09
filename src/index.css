@@ -4260,8 +4260,9 @@ button.mobile-nav-link {
 }
 
 .home-page .direction-panel .eyebrow,
+.home-page .direction-number,
 .home-page .direction-foot > span {
-  color: var(--muted);
+  color: var(--muted-strong);
 }
 
 .home-page .direction-head > p,
