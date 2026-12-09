@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Command, Menu, Search, X } from "lucide-react";
 import { Brand } from "./Brand";
 import { SearchDialog } from "./SearchDialog";
+import { useViewState } from "./ViewState";
 import { categories } from "../data/tools";
 import { cn } from "../lib/utils";
 
@@ -11,6 +12,26 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { view, openTools, openHomeSection } = useViewState();
+
+  const activeView = view && view.atKey === location.key ? view : null;
+  const categoryParam = new URLSearchParams(location.search).get("category");
+  const onToolsRoute =
+    location.pathname === "/tools" || location.pathname.startsWith("/tools/");
+
+  const activeCategory =
+    activeView?.type === "tools"
+      ? activeView.category
+      : onToolsRoute
+        ? categoryParam
+        : null;
+
+  const allToolsActive = activeView
+    ? activeView.type === "tools" && !activeView.category
+    : location.pathname === "/tools" && !categoryParam;
+  const imagesActive = activeCategory === "image";
+  const documentsActive = activeCategory === "document";
+  const whyActive = activeView?.type === "home" && activeView.section === "direction";
 
   useEffect(() => {
     setMobileOpen(false);
@@ -49,21 +70,38 @@ export function Header() {
         <div className="header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Primary navigation">
-            <NavLink
-              to="/tools"
-              className={({ isActive }) => cn("nav-link", isActive && "is-active")}
+            <button
+              type="button"
+              className={cn("nav-link", allToolsActive && "is-active")}
+              onClick={() => openTools()}
+              aria-current={allToolsActive ? "page" : undefined}
             >
               All tools
-            </NavLink>
-            <NavLink to="/tools?category=image" className="nav-link">
+            </button>
+            <button
+              type="button"
+              className={cn("nav-link", imagesActive && "is-active")}
+              onClick={() => openTools("image")}
+              aria-current={imagesActive ? "page" : undefined}
+            >
               Images
-            </NavLink>
-            <NavLink to="/tools?category=document" className="nav-link">
+            </button>
+            <button
+              type="button"
+              className={cn("nav-link", documentsActive && "is-active")}
+              onClick={() => openTools("document")}
+              aria-current={documentsActive ? "page" : undefined}
+            >
               Documents
-            </NavLink>
-            <a href="/#direction" className="nav-link">
+            </button>
+            <button
+              type="button"
+              className={cn("nav-link", whyActive && "is-active")}
+              onClick={() => openHomeSection("direction")}
+              aria-current={whyActive ? "page" : undefined}
+            >
               Why NKfyKit
-            </a>
+            </button>
           </nav>
           <div className="header-actions">
             <button
@@ -107,28 +145,50 @@ export function Header() {
               <span>⌘K</span>
             </button>
             <nav className="mobile-nav" aria-label="Mobile navigation">
-              <Link to="/tools" className="mobile-nav-link">
+              <button
+                type="button"
+                className="mobile-nav-link"
+                onClick={() => {
+                  openTools();
+                  setMobileOpen(false);
+                }}
+              >
                 <span>All tools</span>
                 <small>43</small>
-              </Link>
+              </button>
               {categories.map((category) => (
-                <Link
+                <button
                   key={category.id}
-                  to={`/tools?category=${category.id}`}
+                  type="button"
                   className="mobile-nav-link"
+                  onClick={() => {
+                    openTools(category.id);
+                    setMobileOpen(false);
+                  }}
                 >
                   <span>{category.name}</span>
                   <small>{category.shortName}</small>
-                </Link>
+                </button>
               ))}
-              <a href="/#direction" className="mobile-nav-link">
+              <button
+                type="button"
+                className="mobile-nav-link"
+                onClick={() => {
+                  openHomeSection("direction");
+                  setMobileOpen(false);
+                }}
+              >
                 <span>Why NKfyKit</span>
                 <small>Private by design</small>
-              </a>
+              </button>
             </nav>
             <div className="mobile-drawer-foot">
               <p>Fast, private tools for images and documents.</p>
-              <Link to="/tools" className="button button-primary button-md button-full">
+              <Link
+                to="/tools"
+                className="button button-primary button-md button-full"
+                onClick={() => setMobileOpen(false)}
+              >
                 Browse all tools
               </Link>
             </div>

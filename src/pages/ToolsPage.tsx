@@ -16,11 +16,21 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 type SortMode = "popular" | "az" | "category";
 
-export function ToolsPage() {
+type ToolsPageProps = {
+  /**
+   * When provided, the page is rendered as an internal view (no URL reads or
+   * writes) and category changes are reported back to the caller instead.
+   */
+  controlledCategory?: ToolCategoryId | null;
+  onCategoryChange?: (category: ToolCategoryId | null) => void;
+};
+
+export function ToolsPage({ controlledCategory, onCategoryChange }: ToolsPageProps = {}) {
   const [params, setParams] = useSearchParams();
-  const categoryParam = params.get("category");
+  const isControlled = controlledCategory !== undefined;
+  const categoryParam = isControlled ? controlledCategory : params.get("category");
   const activeCategory = categories.find((category) => category.id === categoryParam);
-  const [query, setQuery] = useState(params.get("q") ?? "");
+  const [query, setQuery] = useState(() => (isControlled ? "" : (params.get("q") ?? "")));
   const [sort, setSort] = useState<SortMode>("popular");
 
   const categoryTools: Tool[] = useMemo(() => {
@@ -58,10 +68,18 @@ export function ToolsPage() {
     description: activeCategory
       ? `${activeCategory.description} All ${activeCategory.name.toLowerCase()} run privately in your browser with no signup.`
       : "Browse every NKfyKit tool: image converters, compressors, resizers, PDF utilities, QR codes, favicons, and more. Free, private, and browser-based.",
-    path: activeCategory ? `/tools?category=${activeCategory.id}` : "/tools",
+    path: isControlled
+      ? undefined
+      : activeCategory
+        ? `/tools?category=${activeCategory.id}`
+        : "/tools",
   });
 
   const setCategory = (category?: ToolCategoryId) => {
+    if (isControlled) {
+      onCategoryChange?.(category ?? null);
+      return;
+    }
     const next = new URLSearchParams(params);
     if (category) next.set("category", category);
     else next.delete("category");
@@ -70,8 +88,12 @@ export function ToolsPage() {
 
   const resetFilters = () => {
     setQuery("");
-    setParams({}, { replace: true });
     setSort("popular");
+    if (isControlled) {
+      onCategoryChange?.(null);
+      return;
+    }
+    setParams({}, { replace: true });
   };
 
   return (
@@ -222,10 +244,21 @@ export function ToolsPage() {
               <div>
                 <h2>{activeCategory.name}</h2>
                 <p>{activeCategory.description}</p>
-                <Link to="/tools" className="text-link">
-                  See all {toolCount} tools
-                  <ArrowUpRight size={15} />
-                </Link>
+                {isControlled ? (
+                  <button
+                    type="button"
+                    className="text-link"
+                    onClick={() => setCategory(undefined)}
+                  >
+                    See all {toolCount} tools
+                    <ArrowUpRight size={15} />
+                  </button>
+                ) : (
+                  <Link to="/tools" className="text-link">
+                    See all {toolCount} tools
+                    <ArrowUpRight size={15} />
+                  </Link>
+                )}
               </div>
             </div>
           )}

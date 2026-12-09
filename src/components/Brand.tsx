@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { cn } from "../lib/utils";
+import { useViewState } from "./ViewState";
 
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
@@ -28,8 +29,14 @@ export function Brand({
   className?: string;
   compact?: boolean;
 }) {
+  const { clearView } = useViewState();
   return (
-    <Link to="/" className={cn("brand", className)} aria-label="NKfyKit home">
+    <Link
+      to="/"
+      className={cn("brand", className)}
+      aria-label="NKfyKit home"
+      onClick={clearView}
+    >
       <LogoMark size={30} className="brand-mark" />
       {!compact && (
         <span className="brand-word">

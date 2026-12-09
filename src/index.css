@@ -146,6 +146,10 @@ ol {
   padding: 92px 0;
 }
 
+.section[id] {
+  scroll-margin-top: 84px;
+}
+
 .section-muted {
   background: var(--surface-soft);
   border-top: 1px solid var(--border);
@@ -878,6 +882,13 @@ ol {
   transition: color 150ms ease;
 }
 
+button.nav-link {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .nav-link::after {
   content: "";
   position: absolute;
@@ -1020,6 +1031,17 @@ ol {
   border-bottom: 1px solid var(--border);
   font-size: 15px;
   font-weight: 450;
+}
+
+button.mobile-nav-link {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .mobile-nav-link small {
